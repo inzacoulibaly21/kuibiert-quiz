@@ -1,0 +1,16 @@
+{
+  "name": "Kuibiert Quiz — Quiz & Micro-trottoir",
+  "short_name": "Kuibiert Quiz",
+  "description": "Application 3D de quiz tous domaines et micro-trottoir pour lives, par Inza COULIBALY (Kuibiert 21).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080b1d",
+  "theme_color": "#0a0d22",
+  "lang": "fr",
+  "icons": [
+    {"src": "assets/logo.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any maskable"}
+  ],
+  "categories": ["education", "entertainment", "games"]
+}

@@ -1,0 +1,56 @@
+/* ==========================================================================
+   KUIBIERT QUIZ — Assistant KQ IA (bouton flottant + panneau de dialogue)
+   ========================================================================== */
+.kq-ai-fab{position:fixed;right:14px;bottom:calc(var(--nav-h,104px) + var(--safe-bottom) + 12px);z-index:75;width:52px;height:52px;border-radius:17px;
+  display:flex;align-items:center;justify-content:center;gap:4px;font-weight:900;font-size:.72rem;letter-spacing:.04em;
+  color:#081024;background:linear-gradient(140deg,#f7d778,#e5b53d 55%,#38e8cf);
+  border:1px solid rgba(255,255,255,.45);box-shadow:0 8px 0 rgba(4,6,20,.75),0 14px 32px rgba(0,0,0,.45);
+  cursor:pointer;transition:transform .18s}
+.kq-ai-fab .kq-ico{width:20px;height:20px;color:#081024}
+.kq-ai-fab:active{transform:translateY(3px)}
+.kq-ai-fab.hidden{display:none}
+.kq-ai-panel{position:fixed;right:12px;bottom:110px;z-index:80;width:min(360px,calc(100vw - 24px));height:min(520px,calc(100vh - 180px));
+  display:none;flex-direction:column;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#151b3e,#0d1230);
+  border:1px solid var(--line-gold,rgba(229,181,61,.34));box-shadow:0 26px 64px rgba(0,0,0,.6);
+  --text:#f5f7ff;--muted:#b8c2e8;--dim:#b8c2e8;--line:rgba(255,255,255,.14);--line-gold:rgba(229,181,61,.38);
+  color:#f5f7ff}
+.kq-ai-panel.open{display:flex;animation:fade .2s}
+.kq-ai-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line,rgba(255,255,255,.1))}
+.kq-ai-title{display:flex;align-items:center;gap:9px}
+.kq-ai-title .kq-ico{width:24px;height:24px;color:var(--gold-2,#f7d778)}
+.kq-ai-title b{display:block;font-size:.95rem;line-height:1.1}
+.kq-ai-title small{display:block;font-size:.66rem;color:var(--dim,#737da8)}
+.kq-ai-x{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.kq-ai-x .kq-ico{width:16px;height:16px}
+.kq-ai-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.kq-ai-msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.82rem;line-height:1.42;white-space:pre-wrap;word-break:break-word}
+.kq-ai-msg.ai{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid var(--line,rgba(255,255,255,.1))}
+.kq-ai-msg.me{align-self:flex-end;background:linear-gradient(140deg,rgba(229,181,61,.28),rgba(20,200,176,.22));border:1px solid var(--line-gold,rgba(229,181,61,.34))}
+.kq-ai-quick{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;border-top:1px solid var(--line,rgba(255,255,255,.1))}
+.kq-ai-quick button{flex:none;padding:6px 10px;border-radius:99px;font-size:.7rem;font-weight:700;background:rgba(255,255,255,.07);border:1px solid var(--line,rgba(255,255,255,.12))}
+.kq-ai-form{display:flex;gap:7px;padding:9px 10px 11px}
+.kq-ai-form input{flex:1;min-width:0;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid var(--line,rgba(255,255,255,.14));outline:none;font-size:.84rem}
+.kq-ai-form input:focus{border-color:var(--gold,#e5b53d)}
+.kq-ai-form button{width:42px;border-radius:13px;background:linear-gradient(140deg,#e5b53d,#14c8b0);display:grid;place-items:center}
+.kq-ai-form button .kq-ico{width:19px;height:19px;color:#081024}
+@media(min-width:640px){.kq-ai-fab{right:22px;bottom:26px}.kq-ai-panel{right:22px;bottom:88px}}
+
+/* Contraste garanti quel que soit le thème (clair ou sombre) */
+html[data-theme="light"] .kq-ai-panel{--text:#f5f7ff;--muted:#b8c2e8;--dim:#b8c2e8;--line:rgba(255,255,255,.14);--line-gold:rgba(229,181,61,.38);color:#f5f7ff}
+.kq-ai-panel .kq-ai-title b,.kq-ai-panel .kq-ai-title small,.kq-ai-panel .kq-ai-log,.kq-ai-panel .kq-ai-msg,
+.kq-ai-panel .kq-ai-quick button,.kq-ai-panel .kq-ai-form input{color:#f5f7ff}
+.kq-ai-panel .kq-ai-title small{color:#b8c2e8}
+.kq-ai-panel .kq-ai-msg.me{color:#fff8e6}
+.kq-ai-panel .kq-ai-form input::placeholder{color:#aeb9e2}
+.kq-ai-panel .kq-ai-x,.kq-ai-panel .kq-ai-form button{color:#081024}
+.kq-ai-panel button,.kq-ai-panel input{touch-action:manipulation}
+.kq-ai-quick button{padding:8px 12px}
+.kq-ai-quick button:active,.kq-ai-quick button:hover{background:rgba(229,181,61,.24);border-color:rgba(229,181,61,.55)}
+
+/* Micro nouvelle génération dans le panneau de discussion KQ IA */
+.kq-ai-form button.kq-ai-mic{width:42px;flex:none;background:rgba(255,255,255,.09);border:1px solid rgba(56,232,207,.45);box-shadow:none;cursor:pointer;transition:transform .15s,background .15s}
+.kq-ai-form button.kq-ai-mic .kq-ico{width:20px;height:20px;color:#38e8cf}
+.kq-ai-form button.kq-ai-mic:active{transform:scale(.94)}
+.kq-ai-form button.kq-ai-mic.listening{background:linear-gradient(140deg,#38e8cf,#e5b53d);border-color:#f7d778;animation:kqMicPulse 1.1s ease-in-out infinite}
+.kq-ai-form button.kq-ai-mic.listening .kq-ico{color:#081024}
+@keyframes kqMicPulse{0%,100%{box-shadow:0 0 0 0 rgba(56,232,207,.55)}50%{box-shadow:0 0 0 7px rgba(56,232,207,0)}}

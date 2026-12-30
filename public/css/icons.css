@@ -1,0 +1,64 @@
+/* ==========================================================================
+   KUIBIERT QUIZ — Icônes vectorielles nouvelle génération (néo-3D duotone)
+   ========================================================================== */
+.kq-ico {
+  display: inline-block;
+  width: 1.18em;
+  height: 1.18em;
+  vertical-align: -0.2em;
+  flex: none;
+  color: currentColor;
+  filter: drop-shadow(0 1px 1.5px rgba(4, 32, 24, .22));
+  transition: transform .18s ease, filter .18s ease;
+}
+.kq-ico--lg { width: 1.5em; height: 1.5em; vertical-align: -0.25em; }
+.kq-ico--xl { width: 2em; height: 2em; vertical-align: -0.3em; }
+
+/* Navigation et barre supérieure : icônes plus nettes et légèrement lumineuses */
+.nav-item .kq-ico {
+  width: 23px;
+  height: 23px;
+  display: block;
+  margin: 0 auto 3px;
+  vertical-align: middle;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .22));
+}
+.nav-item.active .kq-ico {
+  filter: drop-shadow(0 0 7px rgba(16, 185, 129, .65));
+  transform: translateY(-1px) scale(1.06);
+}
+.icon-btn .kq-ico {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+/* Tuiles et cartes : halo verre émeraude/or façon icône 3D */
+.tile .kq-ico, .domain-card .kq-ico, .cat-card .kq-ico, .feature-card .kq-ico {
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(16, 185, 129, .2), rgba(245, 184, 65, .14));
+  border: 1px solid rgba(52, 211, 153, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 4px 12px rgba(0, 0, 0, .14);
+  color: var(--gold-2, #f5c76a);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .2));
+}
+[data-theme="light"] .tile .kq-ico,
+[data-theme="light"] .domain-card .kq-ico,
+[data-theme="light"] .cat-card .kq-ico,
+[data-theme="light"] .feature-card .kq-ico {
+  background: linear-gradient(145deg, rgba(16, 185, 129, .13), rgba(212, 160, 23, .11));
+  border-color: rgba(16, 185, 129, .25);
+  color: #0f8f68;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 3px 10px rgba(15, 143, 104, .1);
+}
+
+/* Retours de réponse : ✓ / ✗ vectoriels, lisibles et immédiats */
+.answer.correct .kq-ico, .feedback.ok .kq-ico { color: #34d399; }
+.answer.wrong .kq-ico, .feedback.wrong .kq-ico { color: #fb7185; }
+.feedback .kq-ico { width: 1.35em; height: 1.35em; }
+
+button:hover .kq-ico { transform: scale(1.08); }
+button:active .kq-ico { transform: scale(.94); }
