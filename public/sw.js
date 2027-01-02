@@ -1,5 +1,5 @@
 /* Service worker Kuibiert Quiz — fonctionnement hors ligne + réveil des tâches KQ IA */
-const CACHE = 'kuibiert-quiz-v62';
+const CACHE = 'kuibiert-quiz-v63';
 const ASSETS = [
   './', './index.html', './manifest.json',
   './css/styles.css', './css/features.css', './css/icons.css', './css/enhance.css', './css/ai.css', './css/dice.css',
